@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parfuntish Gifting</title>
+
+    <style>
+        body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fffbd6;
+    color: #263b2b;
+}
+
+
+        header {
+            background-color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        main {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        button {
+            background-color: #255b40;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .wishlist {
+    background-color: #ffffff;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 600px;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+        @media (max-width: 600px) {
+            main {
+                padding: 30px 15px;
+            }
+        }
+       form {
+    background-color: #ffffff;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 16px;
+    text-align: left;
+} 
+
+form input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    box-sizing: border-box;
+}
+
+form button {
+    margin-top: 15px;
+}
+
+#result {
+    font-weight: bold;
+    margin-top: 20px;
+}
+  #giftList {
+    list-style: none;
+    padding: 0;
+}
+
+#giftList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+#giftList button {
+    flex-shrink: 0;
+}  
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Parfuntish</h1>
+        <span>Gifting</span>
+    </header>
+
+    <main>
+        <h2>Give joy. Share love.</h2>
+
+        <p>
+            Create your wishlist and let the people
+            you love celebrate with you.
+        </p>
+
+        <button id="createButton">Create a Wishlist</button>
+        <form id="wishlistForm" hidden>
+
+    <h3>Create Your Wishlist</h3>
+
+    <label for="title">Wishlist Title:</label>
+    <input
+        type="text"
+        id="title"
+        placeholder="e.g. My Birthday Wishlist"
+        required
+    >
+
+    <br><br>
+<h3>What's this wishlist for?</h3>
+
+
+    <label for="occasion">Occasion:</label>
+
+<select id="occasion" name="occasion" required>
+    <option value="" disabled selected>
+        Choose an occasion
+    </option>
+
+    <option value="Birthday">Birthday</option>
+    <option value="Wedding">Wedding</option>
+    <option value="Christmas">Christmas</option>
+    <option value="Graduation">Graduation</option>
+    <option value="Anniversary">Anniversary</option>
+</select>
+    <br><br>
+
+    <button type="submit">Create Wishlist</button>
+
+</form>
+
+<p id="result"></p>
+
+       <div class="wishlist">
+    <h3>Your Wishlist</h3>
+
+    <h3 id="wishlistTitle"></h3>
+
+    <p id="wishlistOccasion"></p>
+
+    <p id="giftMessage">
+        Your favourite things, all in one place.
+    </p>
+
+    <h3>Your Gifts</h3>
+
+    <form id="giftForm">
+        <label for="giftName">Gift Name:</label>
+
+        <input
+            type="text"
+            id="giftName"
+            placeholder="e.g. Wireless Headphones"
+            required
+        >
+
+        <button type="submit">Add Gift</button>
+    </form>
+
+    <ul id="giftList"></ul>
+    <button id="shareButton" type="button">Share Wishlist</button>
+</div> 
+            
+            
+        </div>
+    </main>
+
+<script>
+    const createButton = document.getElementById("createButton");
+    const wishlistForm = document.getElementById("wishlistForm");
+    const result = document.getElementById("result");
+    const savedTitle = localStorage.getItem("wishlistTitle");
+const savedOccasion = localStorage.getItem("wishlistOccasion");
+
+if (savedTitle && savedOccasion) {
+    document.getElementById("wishlistTitle").textContent = savedTitle;
+
+    document.getElementById("wishlistOccasion").textContent =
+        "Occasion: " + savedOccasion;
+}
+
+    createButton.addEventListener("click", function () {
+        wishlistForm.hidden = false;
+    });
+
+    wishlistForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const title = document.getElementById("title").value;
+        const occasion = document.getElementById("occasion").value;
+      localStorage.setItem("wishlistTitle", title);
+localStorage.setItem("wishlistOccasion", occasion);  
+        document.getElementById("wishlistTitle").textContent = title;
+document.getElementById("wishlistOccasion").textContent = "Occasion: " + occasion;
+
+        result.textContent =
+            "Your wishlist '" + title +
+            "' for " + occasion + " has been created!";
+
+        wishlistForm.hidden = true;
+        wishlistForm.reset();
+    });
+    
+
+const giftForm = document.getElementById("giftForm");
+const giftNameInput = document.getElementById("giftName");
+const giftList = document.getElementById("giftList");
+
+let gifts = JSON.parse(localStorage.getItem("wishlistGifts")) || [];
+
+function saveGifts() {
+    localStorage.setItem("wishlistGifts", JSON.stringify(gifts));
+}
+
+function displayGifts() {
+    giftList.innerHTML = "";
+
+    gifts.forEach(function (gift, index) {
+        const newGift = document.createElement("li");
+
+        const giftText = document.createElement("span");
+        giftText.textContent = gift;
+
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", function () {
+            gifts.splice(index, 1);
+            saveGifts();
+            displayGifts();
+        });
+
+        newGift.appendChild(giftText);
+        newGift.appendChild(removeButton);
+        giftList.appendChild(newGift);
+    });
+}
+
+giftForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const gift = giftNameInput.value.trim();
+
+    if (gift === "") {
+        return;
+    }
+
+    gifts.push(gift);
+    saveGifts();
+    displayGifts();
+
+    giftNameInput.value = "";
+});
+
+displayGifts();
+
+const shareButton = document.getElementById("shareButton");
+
+shareButton.addEventListener("click", async function () {
+    const title = document.getElementById("wishlistTitle").textContent;
+    const occasion = document.getElementById("wishlistOccasion").textContent;
+
+    const giftList = document.getElementById("giftList");
+    const giftItems = giftList.cloneNode(true);
+
+    // Remove the Remove buttons from the shared text
+    giftItems.querySelectorAll("button").forEach(button => {
+        button.remove();
+    });
+
+    const giftNames = [...giftItems.querySelectorAll("li")]
+        .map(item => item.textContent.trim())
+        .filter(name => name !== "");
+
+    const shareText =
+        title + "\n" +
+        occasion + "\n\n" +
+        "My Wishlist:\n" +
+        giftNames.join("\n");
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: title,
+                text: shareText
+            });
+        } catch (error) {
+            console.log("Sharing cancelled.");
+        }
+    } else {
+        window.prompt("Copy your wishlist to share:", shareText);
+    }
+});
+</script>
+</body>
+</html>
