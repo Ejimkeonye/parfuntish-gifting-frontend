@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parfuntish Gifting — Wishlist</title>
+<style>
+:root{--cream:#fffbd2;--paper:#fffef0;--green:#7f8e70;--deep:#244c37;--ink:#26382d;--rose:#a14d58;--line:#dce0c8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.shell{max-width:1180px;margin:auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 20px;border-bottom:1px solid var(--line)}
+.brand{font:700 27px Georgia,serif;color:var(--deep);letter-spacing:-.5px}.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:3px;color:var(--green)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.quiet{background:transparent;color:var(--deep);padding:10px 13px;border-radius:24px}
+nav button.active, .primary{background:var(--green);color:white}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:34px 0}
+h1,h2,h3{font-family:Georgia,serif;color:var(--deep);margin:0 0 12px}h1{font-size:clamp(30px,5vw,48px);line-height:1.1}h2{font-size:25px}p{margin:0 0 14px}
+.hero p{max-width:520px;color:#63705e}.hero-art{background:#e7edcf;border-radius:28px;min-height:210px;display:grid;place-items:center;position:relative;overflow:hidden}
+.giftbox{font-size:92px;filter:drop-shadow(0 12px 8px #aab18a)}.spark{position:absolute;color:#8b9a79;font-size:24px}.spark.a{top:25px;left:20%}.spark.b{right:18%;bottom:25px}
+.btn{padding:12px 18px;border-radius:24px;background:var(--green);color:white;font-weight:700}.btn.secondary{background:#eef0df;color:var(--deep);border:1px solid var(--line)}.btn.danger{background:#f5e6e3;color:#8d3f49}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}
+.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 5px 18px #344c2410}
+.sidebar h3{font-size:18px}.sidebar button{display:block;width:100%;text-align:left;background:transparent;padding:12px;border-radius:12px;color:var(--ink)}.sidebar button.active{background:#e9edda;color:var(--deep);font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}.stat{background:#f0f2df;border-radius:14px;padding:14px}.stat strong{display:block;font:700 25px Georgia,serif;color:var(--deep)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.muted{color:#78816e;font-size:13px}
+.field{margin:14px 0}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #d5dac2;border-radius:12px;background:#fffef8;color:var(--ink)}.field input:focus,.field select:focus{outline:2px solid #a8b493;border-color:transparent}
+.steps{display:flex;gap:7px;margin:16px 0 20px}.step{height:5px;flex:1;border-radius:10px;background:#e4e7d6}.step.on{background:var(--green)}
+.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choice{padding:12px 8px;border:1px solid var(--line);background:#fffef8;border-radius:12px;color:var(--deep)}.choice.selected{background:#e6ecd9;border-color:var(--green);font-weight:bold}
+.gift-list{display:grid;gap:10px}.gift{display:flex;align-items:center;gap:13px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fffef8}.gift-emoji{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#f0f1df;font-size:25px}.gift-info{flex:1}.gift-info strong{display:block}.gift-info small{color:#7c846f}.gift .remove{background:transparent;color:#9b5559;padding:8px}
+.empty{padding:30px;text-align:center;border:1px dashed #cbd2b9;border-radius:14px;color:#7c846f}
+.notice{padding:12px 14px;border-radius:12px;background:#eef2df;color:var(--deep);margin:12px 0;display:none}.notice.show{display:block}
+footer{padding:28px 0 8px;text-align:center;color:#8a927e;font-size:12px}
+@media(max-width:760px){.shell{padding:14px}.hero{grid-template-columns:1fr;padding:25px 0}.hero-art{min-height:145px}.layout{grid-template-columns:1fr}.sidebar{display:none}.stats{grid-template-columns:repeat(3,1fr)}.panel,.card{padding:17px}.brand{font-size:23px}nav{gap:0}nav button{padding:8px;font-size:13px}}
+@media(max-width:430px){.choice-grid{grid-template-columns:repeat(2,1fr)}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}.hero-art{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <section class="panel auth-panel" id="authPanel" style="margin:20px 0">
+  <p class="muted">YOUR PARFUNTISH ACCOUNT</p>
+  <h2 id="authTitle">Welcome back!</h2>
+  <p class="muted" id="authSubtitle">Sign in with your account details.</p>
+
+  <form id="authForm">
+    <div class="field" id="authNameField" hidden>
+      <label for="authName">Name</label>
+      <input id="authName" type="text" autocomplete="name" placeholder="Enter your full name">
+    </div>
+
+    <div class="field">
+      <label for="authEmail">Email</label>
+      <input id="authEmail" type="email" required autocomplete="email" placeholder="Enter your email">
+    </div>
+
+    <div class="field" id="authPasswordField">
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" minlength="8"
+             autocomplete="current-password" placeholder="At least 8 characters">
+    </div>
+
+    <button class="btn" id="authSubmit" type="submit">Sign in</button>
+  </form>
+
+  <div class="row" style="margin-top:12px">
+    <button class="quiet" id="authSwitch" type="button">Create account</button>
+    <button class="quiet" id="authForgot" type="button">Forgot password?</button>
+  </div>
+
+  <p class="notice" id="authMessage" role="status" style="display:block"></p>
+</section>
+<header>
+  <div class="brand">Parfuntish <small>GIFTS · CELEBRATIONS · MORE</small></div>
+  <nav aria-label="Main navigation"><button class="active" data-view="home">Home</button><button data-view="discover">Discover</button><button data-view="wishlist">Wishlist</button><button data-view="profile">Profile</button></nav>
+</header>
+<section class="hero">
+  <div><p class="muted">A LITTLE THOUGHT GOES A LONG WAY</p><h1>Make someone’s<br>day special.</h1><p>Thoughtful gifts for every occasion. Create a wishlist, add meaningful gifts, and share it with the people who care.</p><button class="btn" id="startBtn">Create a wishlist →</button></div>
+  <div class="hero-art" aria-hidden="true"><span class="spark a">✦</span><span class="giftbox">🎁</span><span class="spark b">✧</span></div>
+</section>
+<div class="layout">
+  <aside class="panel sidebar">
+    <h3>Your gifting space</h3>
+    <p class="muted">Keep your thoughtful ideas together.</p>
+    <button class="active" data-view="home">⌂ &nbsp; Overview</button>
+    <button data-view="wishlist">♡ &nbsp; My wishlists</button>
+    <button data-view="gifts">✧ &nbsp; Saved gifts</button>
+    <button data-view="contribute">＋ &nbsp; Contributions</button>
+    <div style="height:1px;background:var(--line);margin:14px 0"></div>
+    <p class="muted">Your wishlist stays private until you choose to share it.</p>
+  </aside>
+  <main>
+    <section class="stats">
+      <div class="stat"><span class="muted">Wishlists</span><strong id="wishlistCount">0</strong></div>
+      <div class="stat"><span class="muted">Gift ideas</span><strong id="giftCount">0</strong></div>
+      <div class="stat"><span class="muted">Contributions</span><strong id="contributionTotal">₦0</strong></div>
+    </section>
+    <section class="panel" id="mainPanel">
+      <div class="row"><div><p class="muted">YOUR WISHLIST</p><h2 id="panelTitle">Start a wishlist</h2></div><span class="muted" id="saveState">Draft saved on this device</span></div>
+      <div class="steps" aria-label="Wishlist creation steps"><span class="step on"></span><span class="step"></span><span class="step"></span></div>
+      <form id="wishlistForm">
+        <div class="field"><label for="title">What’s this wishlist for?</label><input id="title" placeholder="e.g. Chinenye’s Christmas Wishlist" required maxlength="70"></div>
+        <div class="field"><label for="occasion">Choose an occasion</label><select id="occasion"><option>Christmas</option><option>Birthday</option><option>Anniversary</option><option>Graduation</option><option>Wedding</option><option>Just because</option></select></div>
+        <div class="field"><label>Who can see this wishlist?</label><div class="choice-grid" id="privacyChoices"><button type="button" class="choice selected" data-privacy="link">Anyone with link</button><button type="button" class="choice" data-privacy="private">Only me</button><button type="button" class="choice" data-privacy="group">Specific group</button></div></div>
+        <div class="field"><label for="giftName">Add a gift idea</label><input id="giftName" placeholder="Gift name, e.g. Classic teddy bear"></div>
+        <div class="row"><div class="field" style="flex:1;min-width:140px;margin-top:0"><label for="giftPrice">Estimated price (₦)</label><input id="giftPrice" type="number" min="0" placeholder="35000"></div><button type="button" class="btn secondary" id="addGift" style="margin-top:0">+ Add gift</button></div>
+        <div id="giftList" class="gift-list"><div class="empty">Your gift ideas will appear here.</div></div>
+        <div class="notice" id="notice" role="status"></div>
+        <div class="row" style="margin-top:20px"><span class="muted">You can edit your wishlist later.</span><button class="btn" type="submit">Save wishlist</button></div>
+      </form>
+    </section>
+    <section class="panel" id="contributionPanel" style="margin-top:18px">
+      <div class="row"><div><p class="muted">GROUP GIFTING</p><h2>Contribute to a gift</h2></div><span class="muted">Demo interaction</span></div>
+      <p class="muted">Record a contribution toward a shared gift. This demo saves entries in this browser only; it does not process payments.</p>
+      <form id="contributionForm">
+        <div class="row"><div class="field" style="flex:1;min-width:140px"><label for="contributor">Your name</label><input id="contributor" required placeholder="Enter your name"></div><div class="field" style="flex:1;min-width:140px"><label for="amount">Contribution amount (₦)</label><input id="amount" required type="number" min="1" placeholder="5000"></div></div>
+        <button class="btn" type="submit">Add contribution</button>
+      </form>
+      <div class="notice" id="contributionNotice" role="status"></div>
+      <div id="contributionList" class="gift-list" style="margin-top:12px"></div>
+    </section>
+  </main>
+</div>
+<footer>Parfuntish Gifting · Thoughtful gifts for every occasion</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const safeLoad=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+let gifts=safeLoad('parfuntish-gifts',[]), contributions=safeLoad('parfuntish-contributions',[]), wishlist=safeLoad('parfuntish-wishlist',null), privacy='link';
+function money(n){return new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(n||0)}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value));$('saveState').textContent='Saved on this device'}catch{$('saveState').textContent='Could not save in this browser'}}
+function notify(text){$('notice').textContent=text;$('notice').classList.add('show');setTimeout(()=> $('notice').classList.remove('show'),3500)}
+function renderGifts(){$('giftList').innerHTML='';if(!gifts.length){$('giftList').innerHTML='<div class="empty">Your gift ideas will appear here.</div>';return}gifts.forEach((g,i)=>{let row=document.createElement('div');row.className='gift';row.innerHTML=`<div class="gift-emoji">🎁</div><div class="gift-info"><strong></strong><small></small></div><button class="remove" aria-label="Remove gift">Remove</button>`;row.querySelector('strong').textContent=g.name;row.querySelector('small').textContent=g.price?money(g.price):'Price not set';row.querySelector('button').onclick=()=>{gifts.splice(i,1);save('parfuntish-gifts',gifts);render();};$('giftList').append(row)})}
+function renderContributions(){$('contributionList').innerHTML='';if(!contributions.length)return;contributions.forEach(c=>{let row=document.createElement('div');row.className='gift';row.innerHTML='<div class="gift-emoji">♡</div><div class="gift-info"><strong></strong><small></small></div>';row.querySelector('strong').textContent=c.name;row.querySelector('small').textContent=money(c.amount);$('contributionList').append(row)})}
+function render(){$('wishlistCount').textContent=wishlist?1:0;$('giftCount').textContent=gifts.length;$('contributionTotal').textContent=money(contributions.reduce((s,c)=>s+Number(c.amount),0));renderGifts();renderContributions();if(wishlist){$('title').value=wishlist.title;$('occasion').value=wishlist.occasion;$('panelTitle').textContent=wishlist.title}}
+$('addGift').onclick=()=>{let name=$('giftName').value.trim(),price=Number($('giftPrice').value)||0;if(!name){notify('Enter a gift name before adding it.');$('giftName').focus();return}gifts.push({name,price});$('giftName').value='';$('giftPrice').value='';save('parfuntish-gifts',gifts);render();notify('Gift added to your wishlist.')};
+$('wishlistForm').onsubmit=e=>{e.preventDefault();let title=$('title').value.trim();if(!title){notify('Please enter a wishlist title.');return}wishlist={title,occasion:$('occasion').value,privacy};save('parfuntish-wishlist',wishlist);render();$('panelTitle').textContent=title;notify('Wishlist saved. Your details will remain after refresh on this device.')};
+$('privacyChoices').querySelectorAll('button').forEach(b=>b.onclick=()=>{privacy=b.dataset.privacy;$('privacyChoices').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b))});
+$('contributionForm').onsubmit=e=>{e.preventDefault();let name=$('contributor').value.trim(),amount=Number($('amount').value);if(!name||!amount||amount<1)return;contributions.push({name,amount});save('parfuntish-contributions',contributions);$('contributor').value='';$('amount').value='';render();$('contributionNotice').textContent='Contribution recorded on this device.';$('contributionNotice').classList.add('show')};
+$('startBtn').onclick=()=>{$('title').focus();$('mainPanel').scrollIntoView({behavior:'smooth',block:'start'})};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.sidebar button').forEach(x=>x.classList.toggle('active',x.dataset.view===b.dataset.view));if(b.dataset.view==='contribute')$('contributionPanel').scrollIntoView({behavior:'smooth'});else $('mainPanel').scrollIntoView({behavior:'smooth'})});
+render();
+</script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    updateProfile
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBlK60xXS_scCauPvhsInHIkbui3IPLLL4",
+    authDomain: "parfuntish-staging-91f20.firebaseapp.com",
+    projectId: "parfuntish-staging-91f20",
+    storageBucket: "parfuntish-staging-91f20.firebasestorage.app",
+    messagingSenderId: "564843977013",
+    appId: "1:564843977013:web:a695803b41736172e4947c"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const $ = (id) => document.getElementById(id);
+  const form = $("authForm");
+  const nameField = $("authNameField");
+  const nameInput = $("authName");
+  const passwordField = $("authPasswordField");
+  const passwordInput = $("authPassword");
+  const emailInput = $("authEmail");
+  const submitButton = $("authSubmit");
+  const switchButton = $("authSwitch");
+  const forgotButton = $("authForgot");
+  const message = $("authMessage");
+
+  let mode = "signin";
+
+  function showMessage(text) {
+    message.textContent = text;
+    message.classList.add("show");
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    const creating = mode === "create";
+    const resetting = mode === "reset";
+
+    $("authTitle").textContent =
+      creating ? "Create Account" : resetting ? "Reset Password" : "Welcome back!";
+    $("authSubtitle").textContent =
+      creating ? "Sign up to get started." :
+      resetting ? "Enter your email and we’ll send a password-reset link." :
+      "Sign in with your account details.";
+
+    nameField.hidden = !creating;
+    nameInput.required = creating;
+    passwordField.hidden = resetting;
+    passwordInput.required = !resetting;
+    passwordInput.autocomplete = creating ? "new-password" : "current-password";
+
+    submitButton.textContent =
+      creating ? "Create account" : resetting ? "Send reset link" : "Sign in";
+    switchButton.textContent = creating ? "Sign in instead" : "Create account";
+    forgotButton.hidden = creating || resetting;
+    showMessage("");
+  }
+
+  switchButton.addEventListener("click", () => {
+    setMode(mode === "create" ? "signin" : "create");
+  });
+
+  forgotButton.addEventListener("click", () => setMode("reset"));
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    submitButton.disabled = true;
+    showMessage("Please wait…");
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    try {
+      if (mode === "create") {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        const displayName = nameInput.value.trim();
+
+        if (displayName) {
+          await updateProfile(credential.user, { displayName });
+        }
+
+        showMessage("Account created successfully. You are now signed in.");
+      } else if (mode === "reset") {
+        await sendPasswordResetEmail(auth, email);
+        showMessage("If an account uses that email, Firebase will send a password-reset link.");
+      } else {
+        await signInWithEmailAndPassword(auth, email, password);
+        showMessage("Sign-in successful.");
+      }
+    } catch (error) {
+      const messages = {
+        "auth/email-already-in-use": "An account already uses this email. Try signing in.",
+        "auth/invalid-email": "Enter a valid email address.",
+        "auth/weak-password": "Choose a password with at least 8 characters.",
+        "auth/invalid-credential": "The email or password is incorrect. Check them and try again.",
+        "auth/network-request-failed": "Network error. Check your internet connection and try again."
+      };
+
+      showMessage(messages[error.code] || error.message);
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+
+  setMode("signin");
+const API_BASE = "https://parfuntish-api-staging.onrender.com/api";
+
+async function apiRequest(endpoint, options = {}) {
+  const token = localStorage.getItem("parfuntish-token");
+
+  const response = await fetch(`${API_BASE}${endpoint}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers
+    }
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || result.success === false) {
+    throw new Error(result.message || "Request failed. Please try again.");
+  }
+
+  return result.data;
+}
+
+async function createAccount(fullName, email, password) {
+  const data = await apiRequest("/auth/register", {
+    method: "POST",
+    body: JSON.stringify({ fullName, email, password })
+  });
+
+  localStorage.setItem("parfuntish-token", data.token);
+  return data.user;
+}
+
+async function login(email, password) {
+  const data = await apiRequest("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email, password })
+  });
+
+  localStorage.setItem("parfuntish-token", data.token);
+  return data.user;
+}
+
+async function loadMyWishlists() {
+  return await apiRequest("/wishlists");
+}
+</script>
+</body>
+</html>
